@@ -1,0 +1,493 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property app\\classes\\msss\\IntegralImage\:\:\$img\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/classes/msss/IntegralImage.php
+
+		-
+			message: '#^Cannot access offset int on int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 6
+			path: app/classes/msss/IntegralImage.php
+
+		-
+			message: '#^Cannot access offset int\<0, max\> on int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: app/classes/msss/IntegralImage.php
+
+		-
+			message: '#^Parameter \#1 \$arr of static method app\\classes\\msss\\RawImage\:\:fromArray\(\) expects array\<int\>, list\<array\<int\<0, max\>, int\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/classes/msss/IntegralImage.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(GdImage\)\: Unexpected token "\\n\\t \* ", expected variable at offset 165 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/classes/msss/RawImage.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$arr$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/RawImage.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$height$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/RawImage.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$width$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/RawImage.php
+
+		-
+			message: '#^Access to an undefined property app\\classes\\msss\\SaliencyMap\:\:\$img\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$arr$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$height$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$width$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^Parameter \#1 \$arr of static method app\\classes\\msss\\RawImage\:\:fromArray\(\) expects array\<int\>, array\<int, float\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^Variable \$salmap might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/classes/msss/SaliencyMap.php
+
+		-
+			message: '#^Anonymous function should return app\\models\\App but returns spitfire\\model\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/commands/ApplicationTokenGenerateCommand.php
+
+		-
+			message: '#^Call to an undefined method spitfire\\model\\Model\:\:generate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/commands/ApplicationTokenGenerateCommand.php
+
+		-
+			message: '#^Call to an undefined method spitfire\\model\\Model\:\:getToken\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/commands/ApplicationTokenGenerateCommand.php
+
+		-
+			message: '#^Call to an undefined method spitfire\\model\\Model\:\:setApp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/commands/ApplicationTokenGenerateCommand.php
+
+		-
+			message: '#^Call to an undefined method spitfire\\model\\Model\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/commands/ApplicationTokenGenerateCommand.php
+
+		-
+			message: '#^Call to an undefined method spitfire\\model\\QueryBuilderBuilder\<app\\models\\FileModel\>\:\:hasNo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/commands/FilePruneCommand.php
+
+		-
+			message: '#^Parameter \#1 \$options of method spitfire\\model\\Model\:\:delete\(\) expects array\<string\>, array\<string, true\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/commands/TrashPruneCommand.php
+
+		-
+			message: '#^Call to an undefined method FFMpeg\\Media\\Audio\:\:frame\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/controllers/apiv1/UploadController.php
+
+		-
+			message: '#^Call to method getClientFilename\(\) on an unknown class app\\controllers\\apiv1\\UploadedFileInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: app/controllers/apiv1/UploadController.php
+
+		-
+			message: '#^Call to method getStream\(\) on an unknown class app\\controllers\\apiv1\\UploadedFileInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: app/controllers/apiv1/UploadController.php
+
+		-
+			message: '#^PHPDoc tag @var contains unknown class app\\controllers\\apiv1\\UploadedFileInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/controllers/apiv1/UploadController.php
+
+		-
+			message: '#^Parameter \#1 \$length of method app\\models\\FileModel\:\:setLength\(\) expects string, int\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/controllers/apiv1/UploadController.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/500.php
+
+		-
+			message: '#^Variable \$moreInfo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/500.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/default.php
+
+		-
+			message: '#^Variable \$moreInfo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/default.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/spitfire/exceptions/PublicException/404.php
+
+		-
+			message: '#^Variable \$moreInfo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/error_pages/spitfire/exceptions/PublicException/404.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageContainStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageContainStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageCoverStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageCoverStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageCropStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageCropStage.php
+
+		-
+			message: '#^PHPDoc tag @throws with type app\\figure\\pipeline\\image\\UserApplicationException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: app/figure/pipeline/image/ImageGravitySideStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#5 \$imageGravity \(app\\figure\\pipeline\\image\\ImageGravity\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImagePipelineContext.php
+
+		-
+			message: '#^Property app\\figure\\pipeline\\image\\ImagePipelineContext\:\:\$rotation is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/figure/pipeline/image/ImagePipelineContext.php
+
+		-
+			message: '#^Variable \$height might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/figure/pipeline/image/ImagePipelineContext.php
+
+		-
+			message: '#^Variable \$resource might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: app/figure/pipeline/image/ImagePipelineContext.php
+
+		-
+			message: '#^Variable \$width might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/figure/pipeline/image/ImagePipelineContext.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageScaleDownStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/image/ImageScaleDownStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoContainStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoContainStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoCoverStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoCoverStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoCropStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoCropStage.php
+
+		-
+			message: '#^Parameter \#1 \$resource of class app\\figure\\pipeline\\video\\VideoPipelineContext constructor expects FFMpeg\\Media\\Video, FFMpeg\\Media\\Audio given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/figure/pipeline/video/VideoPipelineContext.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#1 \$width \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoScaleDownStage.php
+
+		-
+			message: '#^Deprecated in PHP 8\.4\: Parameter \#2 \$height \(int\) is implicitly nullable via default value null\.$#'
+			identifier: parameter.implicitlyNullable
+			count: 1
+			path: app/figure/pipeline/video/VideoScaleDownStage.php
+
+		-
+			message: '#^Property app\\glide\\Server\:\:\$cacheController \(app\\glide\\CacheController\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: app/glide/Server.php
+
+		-
+			message: '#^Method app\\glide\\ServerFactory\:\:create\(\) should return app\\glide\\Server but returns League\\Glide\\Server\.$#'
+			identifier: return.type
+			count: 1
+			path: app/glide/ServerFactory.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/glide/ServerFactory.php
+
+		-
+			message: '#^Method app\\glide\\ffmpeg\\ServerFactory\:\:getApi\(\) should return League\\Glide\\Api\\Api but returns app\\glide\\ffmpeg\\Api\.$#'
+			identifier: return.type
+			count: 1
+			path: app/glide/ffmpeg/ServerFactory.php
+
+		-
+			message: '#^Method app\\glide\\ffmpeg\\manipulators\\BaseManipulator\:\:__get\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/glide/ffmpeg/manipulators/BaseManipulator.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$image$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/glide/ffmpeg/manipulators/ManipulatorInterface.php
+
+		-
+			message: '#^Method app\\glide\\ffmpeg\\manipulators\\Size\:\:getHeight\(\) should return int\|null but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: app/glide/ffmpeg/manipulators/Size.php
+
+		-
+			message: '#^Method app\\glide\\ffmpeg\\manipulators\\Size\:\:getWidth\(\) should return int\|null but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: app/glide/ffmpeg/manipulators/Size.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(int\|null Maximum image size in pixels\.\)\: Unexpected token "Maximum", expected variable at offset 69 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/glide/ffmpeg/manipulators/Size.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$image$#'
+			identifier: parameter.notFound
+			count: 2
+			path: app/glide/ffmpeg/manipulators/Size.php
+
+		-
+			message: '#^Anonymous function has an unused use \$schema\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/migrations/FileMigration.php
+
+		-
+			message: '#^Method app\\models\\ApiToken\:\:getApp\(\) should return app\\models\\App\|null but returns bool\|float\|int\|spitfire\\collection\\Collection\<spitfire\\model\\Model\>\|spitfire\\model\\Model\|string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/models/ApiToken.php
+
+		-
+			message: '#^Property app\\models\\FileModel\:\:\$uploads has unknown class spitfire\\core\\Collection as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/models/FileModel.php
+
+		-
+			message: '#^Property app\\models\\FileModel\:\:\$uploads is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/models/FileModel.php
+
+		-
+			message: '#^Class app\\models\\App does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Method app\\models\\UploadModel\:\:getApp\(\) should return app\\models\\App\|null but returns bool\|float\|int\|spitfire\\collection\\Collection\<spitfire\\model\\Model\>\|spitfire\\model\\Model\|string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Method app\\models\\UploadModel\:\:getFile\(\) should return app\\models\\FileModel\|null but returns bool\|float\|int\|spitfire\\collection\\Collection\<spitfire\\model\\Model\>\|spitfire\\model\\Model\|string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Parameter \#1 \$model of class spitfire\\model\\Field constructor expects spitfire\\model\\ReflectionModel\<T of spitfire\\model\\Model\>, \$this\(app\\models\\UploadModel\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Parameter \#1 \$model of class spitfire\\model\\Field constructor expects spitfire\\model\\ReflectionModel\<T of spitfire\\model\\Model\>, app\\models\\App given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Property app\\models\\UploadModel\:\:\$file \(app\\models\\FileModel\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: app/models/UploadModel.php
+
+		-
+			message: '#^Parameter \#1 \$size of method app\\models\\FileCache\:\:setSize\(\) expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/services/GlideServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$used of method app\\models\\FileCache\:\:setUsed\(\) expects string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/services/GlideServiceProvider.php
+
+		-
+			message: '#^Method Monolog\\Logger\:\:pushHandler\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: app/services/LoggingServiceProvider.php
+
+		-
+			message: '#^Constant BASEDIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: bin/bootstrap.php
+
+		-
+			message: '#^Undefined variable\: \$this$#'
+			identifier: variable.undefined
+			count: 355
+			path: bin/schema.php
+
+		-
+			message: '#^Parameter \#2 \$fallback of function env expects string\|null, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/app.php
+
+		-
+			message: '#^Class app\\controllers\\HomeController not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: resources/routes.web.php

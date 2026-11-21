@@ -1,0 +1,20 @@
+
+includes:
+	- phpstan-baseline.neon
+	- vendor/phpstan/phpstan/conf/bleedingEdge.neon
+	
+parameters: 
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- app/
+		- bin/
+		- config/
+		- resources/
+		- router.php
+	exceptions:
+		check:
+			missingCheckedExceptionInThrows: true
+			tooWideThrowType: true
+	excludePaths:
+		- app/tests/
+	

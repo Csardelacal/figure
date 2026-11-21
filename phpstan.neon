@@ -1,0 +1,15 @@
+
+includes:
+	- phpstan-baseline.neon
+	
+parameters: 
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- app/
+		- bin/
+		- config/
+		- resources/
+		- router.php
+	excludePaths:
+		- app/tests/
+	
