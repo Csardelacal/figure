@@ -146,5 +146,6 @@ class ImagePipelineContext
 				imagewebp($this->resource, $handle);
 				return Stream::fromHandle($handle);
 		}
+		throw new \InvalidArgumentException("Unsupported format: $format");
 	}
 }
