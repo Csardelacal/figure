@@ -30,7 +30,6 @@ return function (Router $router) {
 	$v1->middleware(spitfire()->provider()->get(WebonyxGraphqlMiddleware::class));
 	
 	$v1->post('/upload.json', [UploadController::class, 'upload']);
-	$v1->get('/image/{id}/{expiration}/{salt}:{hash}', [UploadController::class, 'retrieve']);
 	
 	$v1->request('/', fn() => response(Stream::fromString('Okay')));
 };
