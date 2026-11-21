@@ -40,7 +40,6 @@
 	},
 	"scripts": {
 		"test" : [
-			"./vendor/bin/phpcs . -s --ignore=bin/*,public/*,storage/*",
 			"XDEBUG_MODE=coverage ./vendor/bin/phpunit app/tests --coverage-clover app/tests/coverage.xml"
 		],
 		"sniff":

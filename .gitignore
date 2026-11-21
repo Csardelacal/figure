@@ -4,6 +4,7 @@
 /node_modules/
 /vendor/
 .phpunit.result.cache
+app/tests/coverage.xml
 /nbproject/private/
 *.*~
 *.DS_STORE
