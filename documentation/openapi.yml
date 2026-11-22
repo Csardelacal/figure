@@ -40,17 +40,10 @@ info:
        the standard POST to /api/v1 with a JSON body of
        query / variables / operationName.
 
-    ## Known breakage (as of 2026-11-21)
+    ## Known issues (as of 2026-11-22)
 
     - GET /create — routed to HomeController::create, which does not
       exist (controller only defines index()).
-    - The upload response builds both url and download on the
-      /download/ base, so the "processed rendition" URL resolves
-      through the raw attachment handler (open item on the upload
-      side). Three-segment signed URLs themselves ARE reachable —
-      the delivery routes are open/prefix routes. The dead
-      /api/v1/image/{id}/{expiration}/{salt}:{hash} retrieve route
-      was removed 2026-11-21.
 
 servers:
   - url: http://localhost:8080
@@ -420,11 +413,19 @@ components:
         url:
           type: string
           format: uri
+          deprecated: true
           description: >
-            Signed URL built with w=700. NOTE: currently generated on
-            the same /download/ base as download, so both resolve
-            through the raw attachment handler (open item on the upload
-            side).
+            Deprecated — use preview instead. Kept for backward
+            compatibility; currently duplicates preview (signed URL
+            built with w=700).
+        preview:
+          type: string
+          format: uri
+          description: >
+            Signed URL for the image preview — the Glide-processed
+            rendition served by the /image/{id}/{expires}/{salt}
+            route, built with w=700. For animated uploads this is the
+            poster frame.
         download:
           type: string
           format: uri

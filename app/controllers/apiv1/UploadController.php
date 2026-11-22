@@ -4,25 +4,41 @@ use app\classes\utils\Animated;
 use app\classes\utils\LQIP;
 use app\models\FileModel;
 use app\models\UploadModel;
+use app\services\glide\FigureURLBuilderFactory;
 use FFMpeg\Coordinate\TimeCode;
-use League\Glide\Urls\UrlBuilder;
 use Psr\Http\Message\ServerRequestInterface;
+use spitfire\core\http\URLBuilder as SFURLBuilder;
 use spitfire\core\ResponseFactory;
 use spitfire\exceptions\user\ApplicationException;
 use spitfire\exceptions\user\NotFoundException;
 use spitfire\io\stream\Stream;
+use spitfire\model\ModelFactory;
 use spitfire\mvc\Controller;
+use spitfire\storage\DriveDispatcher;
 
 class UploadController extends Controller
 {
 	
+	public function __construct(
+		private ServerRequestInterface $request,
+		private ModelFactory $db,
+		private DriveDispatcher $storage,
+		private SFURLBuilder $url,
+		private FigureURLBuilderFactory $glideURL
+	)
+	{
+	}
 	
+	/**
+	 * @todo This function is now huge and should be refactored into smaller, more manageable pieces.
+	 * @todo Remove the deprecated 'url' field from the upload response.
+	 */
 	public function upload()
 	{
 		/**
 		 * @var UploadedFileInterface
 		 */
-		$file = spitfire()->provider()->get(ServerRequestInterface::class)->getUploadedFiles()['upload'];
+		$file = $this->request->getUploadedFiles()['upload'];
 		
 		# Extract the parts of the filename
 		$uploadPathInfo = pathinfo($file->getClientFilename());
@@ -55,7 +71,7 @@ class UploadController extends Controller
 		 *
 		 * @var FileModel
 		 */
-		$_file = db()->from(FileModel::class)->where('md5', $md5)->first();
+		$_file = $this->db->from(FileModel::class)->where('md5', $md5)->first();
 		
 		$stream = $file->getStream();
 		
@@ -75,7 +91,7 @@ class UploadController extends Controller
 				 */
 				$poster = sprintf('%s://%s_%s.jpeg', config('storage.writeto'), uniqid('', true), $file->getClientFilename());
 				\FFMpeg\FFMpeg::create()->open($tmp)->frame(TimeCode::fromSeconds(0))->save(stream_get_meta_data($_tmp)['uri']);
-				storage()->writeStream($poster, Stream::fromHandle($_tmp));
+				$this->storage->writeStream($poster, Stream::fromHandle($_tmp));
 				
 				/**
 				 * Generate the LQIP
@@ -95,7 +111,7 @@ class UploadController extends Controller
 				 *
 				 * @var Stream
 				 */
-				$stream = storage()->writeStream(
+				$stream = $this->storage->writeStream(
 					$filename,
 					$stream
 				);
@@ -105,7 +121,7 @@ class UploadController extends Controller
 				/**
 				 * @var FileModel
 				 */
-				$_file = db()->create(FileModel::class);
+				$_file = $this->db->create(FileModel::class);
 				$_file->setFilename($filename);
 				$_file->setMD5($md5);
 				$_file->setLength($stream->getSize());
@@ -116,7 +132,7 @@ class UploadController extends Controller
 				$_file->store();
 			}
 			catch (\Exception $e) {
-				storage()->delete($filename);
+				$this->storage->delete($filename);
 			}
 		}
 		
@@ -124,7 +140,7 @@ class UploadController extends Controller
 		 *
 		 * @var UploadModel
 		 */
-		$upload = db()->create(UploadModel::class);
+		$upload = $this->db->create(UploadModel::class);
 		$upload->setFile($_file);
 		$upload->initSecret();
 		$upload->store();
@@ -132,19 +148,19 @@ class UploadController extends Controller
 		#Make the link expire in 20 minutes.
 		$expires = time() + 1200;
 		$salt    = bin2hex(random_bytes(10));
-		
-		$builder = spitfire()->provider()->get(UrlBuilder::class);
-		$builder->setBaseUrl('/download/');
-		
+	
+		$previewURL = $this->url->to($this->glideURL->image()->getUrl(
+			sprintf('%d/%s/%s', $upload->getId(), $expires, $salt), 
+			['w' => 700]
+		));
+	
 		return response(
 			(new ResponseFactory)->json([
 				'id' => $upload->getId(),
 				'secret' => $upload->getSecret(),
-				'url' => url()->to($builder->getUrl(
-					sprintf('%d/%s/%s', $upload->getId(), $expires, $salt), 
-					['w' => 700]
-				)),
-				'download' => url()->to($builder->getUrl(
+				'url' => $previewURL,
+				'preview' => $previewURL,
+				'download' => $this->url->to($this->glideURL->download()->getUrl(
 					sprintf('%d/%s/%s', $upload->getId(), $expires, $salt), 
 					['w' => 700]
 				)),

@@ -6,6 +6,7 @@ use app\glide\ffmpeg\ServerFactory as FfmpegServerFactory;
 use app\glide\Server;
 use app\glide\ServerFactory;
 use app\models\FileCache;
+use app\services\glide\FigureURLBuilderFactory;
 use League\Glide\Responses\PsrResponseFactory;
 use League\Glide\Signatures\SignatureFactory;
 use League\Glide\Signatures\SignatureInterface;
@@ -31,6 +32,11 @@ class GlideServiceProvider implements ProviderInterface
 		$provider->factory(
 			UrlBuilder::class,
 			fn() => UrlBuilderFactory::create('/image/', config('figure.secret'))
+		);
+		
+		$provider->factory(
+			FigureURLBuilderFactory::class,
+			fn() => new FigureURLBuilderFactory(config('figure.secret'))
 		);
 		
 		$provider->factory(
