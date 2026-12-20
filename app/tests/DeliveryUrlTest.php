@@ -124,7 +124,8 @@ class DeliveryUrlTest extends UnitTest
 		# Open-ended (prefix) routes — they match the three-segment
 		# signed URLs the upload response generates.
 		$this->assertStringContainsString("'/image/{uploadid}/{expires}'", $routes);
-		$this->assertStringContainsString("'/video/{uploadid}/{expires}'", $routes);
+		$this->assertStringContainsString("scope('/video')", $routes);
+		$this->assertStringContainsString("'/{uploadid}/{expires}'", $routes);
 		$this->assertStringContainsString("'/download/{uploadid}/{expires}'", $routes);
 		$this->assertStringContainsString('validateRequest', $routes);
 	}

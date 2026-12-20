@@ -34,7 +34,7 @@ return function (Router $router) {
 	/**
 	 * @todo The model hydration for closures does not work
 	 */
-	$router->get('/image/{uploadid}/{expires}', function(string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
+	$router->get('/image/{uploadid}/{expires}', function (string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
 		
 		assume($expires === 'never' || $expires > time(), 'Upload is expired');
 		
@@ -72,7 +72,11 @@ return function (Router $router) {
 		return $response->withHeader('Expires', gmdate("r", $expires === "never"? strtotime("+3 YEAR") : $expires));
 	});
 	
-	$router->get('/video/{uploadid}/{expires}', function(string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
+	$video = $router->scope('/video');
+	
+	$video->middleware(\app\middleware\VideoTranscodeMiddleware::fromConfig());
+	
+	$video->get('/{uploadid}/{expires}', function (string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
 		
 		assume($expires === 'never' || $expires > time(), 'Upload is expired');
 		
@@ -111,7 +115,7 @@ return function (Router $router) {
 		return $response->withHeader('expires', gmdate("r", $expires === "never"? strtotime("+3 YEAR") : $expires));
 	});
 	
-	$router->get('/download/{uploadid}/{expires}', function(string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
+	$router->get('/download/{uploadid}/{expires}', function (string $uploadid, string $expires, Request $request, SignatureInterface $signature) : ResponseInterface {
 		
 		assume($expires === 'never' || $expires > time(), 'Upload is expired');
 		
@@ -138,6 +142,5 @@ return function (Router $router) {
 		return $response->withHeader('Content-type', $file->getContentType())
 			->withHeader('Content-Disposition', sprintf('attachment;filename="%s"', basename($file->getFileName())))
 			->withHeader('expires', gmdate("r", $expires === "never"? strtotime("+3 YEAR") : $expires));
-			
 	});
 };
